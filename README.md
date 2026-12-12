@@ -57,7 +57,7 @@ after the audio, so `--srt` writes `short1.srt` here. Progress goes to stderr.
 A short summary goes to stdout.
 
 ```
-short1.wav: 4.48 s of audio, 7 words aligned to your transcript, 4 pauses, 2 phrases
+short1.wav: 4.48 s of audio, 7 words aligned to your transcript, 5 pauses, 3 phrases
 wrote short1.srt
 wrote short1.vtt
 wrote short1.json
@@ -259,32 +259,34 @@ first two. Without it the words come back the same, without their `phones`.
 
 ```json
 {
-  "job_id": "6b06da69b1225abb",
+  "job_id": "6b1ddb4b3e4ef600",
   "state": "done",
   "audio_seconds": 4.48,
   "transcript_source": "client",
   "timestamps": "phone",
   "result": {
     "words": [
-      {"word": "what", "begin": 0.47, "end": 0.798, "score": 90.0, "phones": [
-        {"ph": "w", "begin": 0.47, "end": 0.502, "score": 69},
-        {"ph": "ah", "begin": 0.502, "end": 0.708, "score": 93},
-        {"ph": "t", "begin": 0.708, "end": 0.798, "score": 79}
+      {"word": "what", "begin": 0.47, "end": 0.778, "score": 90.0, "phones": [
+        {"ph": "w", "begin": 0.47, "end": 0.498, "score": 69},
+        {"ph": "ah", "begin": 0.498, "end": 0.703, "score": 93},
+        {"ph": "t", "begin": 0.703, "end": 0.778, "score": 79}
       ]},
-      {"word": "is", "begin": 0.818, "end": 1.133, "score": 83.0, "phones": [
-        {"ph": "ih", "begin": 0.818, "end": 1.053, "score": 76},
-        {"ph": "z", "begin": 1.053, "end": 1.133, "score": 86}
+      {"word": "is", "begin": 0.968, "end": 1.133, "score": 83.0, "phones": [
+        {"ph": "ih", "begin": 0.968, "end": 1.047, "score": 76},
+        {"ph": "z", "begin": 1.047, "end": 1.133, "score": 86}
       ]}
     ],
     "pauses": [
       {"begin": 0.0, "end": 0.47},
-      {"begin": 1.133, "end": 1.213},
-      {"begin": 2.018, "end": 2.173},
+      {"begin": 0.778, "end": 0.968},
+      {"begin": 1.133, "end": 1.218},
+      {"begin": 2.003, "end": 2.168},
       {"begin": 4.133, "end": 4.48}
     ],
     "phrases": [
-      {"begin": 0.47, "end": 2.018, "words": [0, 2]},
-      {"begin": 2.173, "end": 4.133, "words": [3, 6]}
+      {"begin": 0.47, "end": 0.778, "words": [0, 0]},
+      {"begin": 0.968, "end": 2.003, "words": [1, 2]},
+      {"begin": 2.168, "end": 4.133, "words": [3, 6]}
     ]
   }
 }
@@ -352,8 +354,8 @@ one after the last are included; the last one ends at `audio_seconds`.
 `result.phrases` splits the words at every pause of 0.1 s or more. Each phrase
 has a `begin` and an `end`, where its speech starts and stops, and `words`, the
 positions in `result.words` of its first and last word, both included. The clip
-above is two phrases: "what is better" (words 0 to 2) and "a fruit or
-hamburger" (words 3 to 6). To cut phrases at a different length, group the
+above is three phrases: "what" (word 0), "is better" (words 1 and 2) and "a
+fruit or hamburger" (words 3 to 6). To cut phrases at a different length, group the
 words at the pauses yourself.
 
 Every response carries two version headers. `X-Olign-API-Version` is the version
@@ -362,12 +364,12 @@ Timings and scores can change between releases, so store `X-Olign-Version` with
 any result you keep. The package keeps both in the JSON it saves.
 
 ```
-X-Olign-API-Version: v1.2.2
-X-Olign-Version: v1.2.2
+X-Olign-API-Version: v1.3.0
+X-Olign-Version: v1.3.0
 ```
 
 [`examples/sample_v1_result.json`](examples/sample_v1_result.json) is the whole
-answer for this clip, saved from Olign v1.2.2 (sent with `timestamps=phone`) with its version headers.
+answer for this clip, saved from Olign v1.3.0 (sent with `timestamps=phone`) with its version headers.
 
 ## Errors
 
