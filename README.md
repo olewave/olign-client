@@ -118,13 +118,13 @@ result.to_textgrid("short1.TextGrid")
 Each line is a word with its start and end in seconds.
 
 ```
-what        0.47  0.80
-is          0.82  1.13
-better      1.21  2.02
-a           2.17  2.42
-fruit       2.42  3.02
-or          3.02  3.57
-hamburger   3.57  4.13
+what        0.46  0.71
+is          0.97  1.13
+better      1.22  1.99
+a           2.17  2.43
+fruit       2.43  3.08
+or          3.08  3.58
+hamburger   3.58  4.14
 ```
 
 Pass the transcript as a string, or as a `pathlib.Path` to a UTF-8 text file.
@@ -259,34 +259,34 @@ first two. Without it the words come back the same, without their `phones`.
 
 ```json
 {
-  "job_id": "6b1ddb4b3e4ef600",
+  "job_id": "6b29fbea4872ca45",
   "state": "done",
   "audio_seconds": 4.48,
   "transcript_source": "client",
   "timestamps": "phone",
   "result": {
     "words": [
-      {"word": "what", "begin": 0.47, "end": 0.778, "score": 90.0, "phones": [
-        {"ph": "w", "begin": 0.47, "end": 0.498, "score": 69},
-        {"ph": "ah", "begin": 0.498, "end": 0.703, "score": 93},
-        {"ph": "t", "begin": 0.703, "end": 0.778, "score": 79}
+      {"word": "what", "begin": 0.463, "end": 0.708, "score": 90.0, "phones": [
+        {"ph": "w", "begin": 0.463, "end": 0.502, "score": 69},
+        {"ph": "ah", "begin": 0.502, "end": 0.703, "score": 93},
+        {"ph": "t", "begin": 0.703, "end": 0.708, "score": 79}
       ]},
-      {"word": "is", "begin": 0.968, "end": 1.133, "score": 83.0, "phones": [
-        {"ph": "ih", "begin": 0.968, "end": 1.047, "score": 76},
-        {"ph": "z", "begin": 1.047, "end": 1.133, "score": 86}
+      {"word": "is", "begin": 0.972, "end": 1.128, "score": 83.0, "phones": [
+        {"ph": "ih", "begin": 0.972, "end": 1.047, "score": 76},
+        {"ph": "z", "begin": 1.047, "end": 1.128, "score": 86}
       ]}
     ],
     "pauses": [
-      {"begin": 0.0, "end": 0.47},
-      {"begin": 0.778, "end": 0.968},
-      {"begin": 1.133, "end": 1.218},
-      {"begin": 2.003, "end": 2.168},
-      {"begin": 4.133, "end": 4.48}
+      {"begin": 0.0, "end": 0.463},
+      {"begin": 0.708, "end": 0.972},
+      {"begin": 1.128, "end": 1.218},
+      {"begin": 1.988, "end": 2.168},
+      {"begin": 4.143, "end": 4.48}
     ],
     "phrases": [
-      {"begin": 0.47, "end": 0.778, "words": [0, 0]},
-      {"begin": 0.968, "end": 2.003, "words": [1, 2]},
-      {"begin": 2.168, "end": 4.133, "words": [3, 6]}
+      {"begin": 0.463, "end": 0.708, "words": [0, 0]},
+      {"begin": 0.972, "end": 1.988, "words": [1, 2]},
+      {"begin": 2.168, "end": 4.143, "words": [3, 6]}
     ]
   }
 }
@@ -364,12 +364,12 @@ Timings and scores can change between releases, so store `X-Olign-Version` with
 any result you keep. The package keeps both in the JSON it saves.
 
 ```
-X-Olign-API-Version: v1.3.0
-X-Olign-Version: v1.3.0
+X-Olign-API-Version: v1.3.1
+X-Olign-Version: v1.3.1
 ```
 
 [`examples/sample_v1_result.json`](examples/sample_v1_result.json) is the whole
-answer for this clip, saved from Olign v1.3.0 (sent with `timestamps=phone`) with its version headers.
+answer for this clip, saved from Olign v1.3.1 (sent with `timestamps=phone`) with its version headers.
 
 ## Errors
 
