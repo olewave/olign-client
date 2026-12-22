@@ -9,7 +9,7 @@
     result.to_textgrid("talk.TextGrid")
 """
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 from .client import Client  # noqa: E402
 from .errors import (  # noqa: E402

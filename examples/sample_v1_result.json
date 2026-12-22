@@ -1,41 +1,41 @@
 {
  "audio_seconds": 4.48,
- "job_id": "6b1ddb4b3e4ef600",
+ "job_id": "6b29fbea4872ca45",
  "result": {
   "pauses": [
    {
     "begin": 0.0,
-    "end": 0.47
+    "end": 0.463
    },
    {
-    "begin": 0.778,
-    "end": 0.968
+    "begin": 0.708,
+    "end": 0.972
    },
    {
-    "begin": 1.133,
+    "begin": 1.128,
     "end": 1.218
    },
    {
-    "begin": 2.003,
+    "begin": 1.988,
     "end": 2.168
    },
    {
-    "begin": 4.133,
+    "begin": 4.143,
     "end": 4.48
    }
   ],
   "phrases": [
    {
-    "begin": 0.47,
-    "end": 0.778,
+    "begin": 0.463,
+    "end": 0.708,
     "words": [
      0,
      0
     ]
    },
    {
-    "begin": 0.968,
-    "end": 2.003,
+    "begin": 0.972,
+    "end": 1.988,
     "words": [
      1,
      2
@@ -43,7 +43,7 @@
    },
    {
     "begin": 2.168,
-    "end": 4.133,
+    "end": 4.143,
     "words": [
      3,
      6
@@ -52,24 +52,24 @@
   ],
   "words": [
    {
-    "begin": 0.47,
-    "end": 0.778,
+    "begin": 0.463,
+    "end": 0.708,
     "phones": [
      {
-      "begin": 0.47,
-      "end": 0.498,
+      "begin": 0.463,
+      "end": 0.502,
       "ph": "w",
       "score": 69
      },
      {
-      "begin": 0.498,
+      "begin": 0.502,
       "end": 0.703,
       "ph": "ah",
       "score": 93
      },
      {
       "begin": 0.703,
-      "end": 0.778,
+      "end": 0.708,
       "ph": "t",
       "score": 79
      }
@@ -78,18 +78,18 @@
     "word": "what"
    },
    {
-    "begin": 0.968,
-    "end": 1.133,
+    "begin": 0.972,
+    "end": 1.128,
     "phones": [
      {
-      "begin": 0.968,
+      "begin": 0.972,
       "end": 1.047,
       "ph": "ih",
       "score": 76
      },
      {
       "begin": 1.047,
-      "end": 1.133,
+      "end": 1.128,
       "ph": "z",
       "score": 86
      }
@@ -99,16 +99,16 @@
    },
    {
     "begin": 1.218,
-    "end": 2.003,
+    "end": 1.988,
     "phones": [
      {
       "begin": 1.218,
-      "end": 1.323,
+      "end": 1.318,
       "ph": "b",
       "score": 67
      },
      {
-      "begin": 1.323,
+      "begin": 1.318,
       "end": 1.458,
       "ph": "eh",
       "score": 67
@@ -121,7 +121,7 @@
      },
      {
       "begin": 1.573,
-      "end": 2.003,
+      "end": 1.988,
       "ph": "er",
       "score": 78
      }
@@ -145,7 +145,7 @@
    },
    {
     "begin": 2.428,
-    "end": 3.083,
+    "end": 3.078,
     "phones": [
      {
       "begin": 2.428,
@@ -161,13 +161,13 @@
      },
      {
       "begin": 2.653,
-      "end": 2.828,
+      "end": 2.823,
       "ph": "uw",
       "score": 93
      },
      {
-      "begin": 2.828,
-      "end": 3.083,
+      "begin": 2.823,
+      "end": 3.078,
       "ph": "t",
       "score": 82
      }
@@ -176,17 +176,17 @@
     "word": "fruit"
    },
    {
-    "begin": 3.083,
+    "begin": 3.078,
     "end": 3.578,
     "phones": [
      {
-      "begin": 3.083,
-      "end": 3.333,
+      "begin": 3.078,
+      "end": 3.373,
       "ph": "ao",
       "score": 97
      },
      {
-      "begin": 3.333,
+      "begin": 3.373,
       "end": 3.578,
       "ph": "r",
       "score": 86
@@ -197,28 +197,28 @@
    },
    {
     "begin": 3.578,
-    "end": 4.133,
+    "end": 4.143,
     "phones": [
      {
       "begin": 3.578,
-      "end": 3.673,
+      "end": 3.668,
       "ph": "hh",
       "score": 100
      },
      {
-      "begin": 3.673,
+      "begin": 3.668,
       "end": 3.728,
       "ph": "ae",
       "score": 89
      },
      {
       "begin": 3.728,
-      "end": 3.798,
+      "end": 3.793,
       "ph": "m",
       "score": 96
      },
      {
-      "begin": 3.798,
+      "begin": 3.793,
       "end": 3.838,
       "ph": "b",
       "score": 100
@@ -237,7 +237,7 @@
      },
      {
       "begin": 4.008,
-      "end": 4.133,
+      "end": 4.143,
       "ph": "er",
       "score": 77
      }
@@ -251,7 +251,7 @@
  "timestamps": "phone",
  "transcript_source": "client",
  "_versions": {
-  "X-Olign-Version": "v1.3.0",
-  "X-Olign-API-Version": "v1.3.0"
+  "X-Olign-Version": "v1.3.1",
+  "X-Olign-API-Version": "v1.3.1"
  }
 }
