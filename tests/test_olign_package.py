@@ -78,16 +78,16 @@ class Exporters(unittest.TestCase):
         self.words = sample()["result"]["words"]
 
     def test_load_reads_the_job_and_every_word(self):
-        self.assertEqual(self.r.job_id, "6b29fbea4872ca45")
+        self.assertEqual(self.r.job_id, "6b34c06f1a2b5a43")
         self.assertTrue(self.r.done)
         self.assertEqual(self.r.audio_seconds, 4.48)
         self.assertEqual(self.r.transcript_source, "client")
         self.assertEqual(self.r.text, "what is better a fruit or hamburger")
         w = self.r.words[0]
-        self.assertEqual((w.word, w.begin, w.end, w.score), ("what", 0.463, 0.708, 90.0))
+        self.assertEqual((w.word, w.begin, w.end, w.score), ("what", 0.463, 0.747, 89.0))
         self.assertEqual([p.ph for p in w.phones], ["w", "ah", "t"])
-        self.assertEqual(self.r.api_version, "v1.3.1")
-        self.assertEqual(self.r.olign_version, "v1.3.1")
+        self.assertEqual(self.r.api_version, "v1.4.0")
+        self.assertEqual(self.r.olign_version, "v1.4.0")
 
     def test_textgrid_tiers_cover_the_audio_without_gaps_or_overlaps(self):
         tiers = textgrid_tiers(self.r.to_textgrid())
@@ -103,10 +103,10 @@ class Exporters(unittest.TestCase):
 
     def test_pauses_and_phrases(self):
         self.assertEqual([(p.begin, p.end) for p in self.r.pauses],
-                         [(0.0, 0.463), (0.708, 0.972), (1.128, 1.218), (1.988, 2.168), (4.143, 4.48)])
-        self.assertAlmostEqual(self.r.pauses[3].seconds, 0.18)
-        self.assertEqual([(p.first, p.last) for p in self.r.phrases], [(0, 0), (1, 2), (3, 6)])
-        self.assertEqual([w.word for w in self.r.phrase_words(self.r.phrases[2])], ["a", "fruit", "or", "hamburger"])
+                         [(0.0, 0.463), (0.747, 0.972), (1.128, 1.213), (1.763, 2.168), (2.863, 3.048), (4.138, 4.48)])
+        self.assertAlmostEqual(self.r.pauses[3].seconds, 0.405)
+        self.assertEqual([(p.first, p.last) for p in self.r.phrases], [(0, 0), (1, 2), (3, 4), (5, 6)])
+        self.assertEqual([w.word for w in self.r.phrase_words(self.r.phrases[2])], ["a", "fruit"])
 
     def test_untranscribed_words_round_trip(self):
         d = sample()
@@ -119,7 +119,7 @@ class Exporters(unittest.TestCase):
 
     def test_srt_groups_the_sentence_into_one_cue(self):
         self.assertEqual(self.r.to_srt(),
-                         "1\n00:00:00,463 --> 00:00:04,143\nwhat is better a fruit or hamburger\n")
+                         "1\n00:00:00,463 --> 00:00:04,138\nwhat is better a fruit or hamburger\n")
 
     def test_srt_one_word_per_cue(self):
         srt = self.r.to_srt(max_words=1)
@@ -129,24 +129,24 @@ class Exporters(unittest.TestCase):
 
     def test_srt_breaks_on_length_and_pauses(self):
         self.assertEqual(len(self.r.cues(max_chars=10)), 4)  # "what is", "better a", "fruit or", "hamburger"
-        self.assertEqual([len(c) for c in self.r.cues(max_gap=0.15)], [1, 2, 4])  # 0.264 s pause after "what", 0.18 s after "better"
+        self.assertEqual([len(c) for c in self.r.cues(max_gap=0.15)], [1, 2, 2, 2])  # pauses of 0.225 s after "what", 0.405 s after "better", 0.185 s after "fruit"
 
     def test_vtt_tags_every_word_after_the_first(self):
         vtt = self.r.to_vtt()
-        self.assertTrue(vtt.startswith("WEBVTT\n\n00:00:00.463 --> 00:00:04.143\n"))
+        self.assertTrue(vtt.startswith("WEBVTT\n\n00:00:00.463 --> 00:00:04.138\n"))
         tags = re.findall(r"<(\d\d:\d\d:\d\d\.\d\d\d)>", vtt)
         self.assertEqual(len(tags), 6)
         self.assertEqual(tags, sorted(tags))
-        self.assertIn("what <00:00:00.972>is <00:00:01.218>better", vtt)
+        self.assertIn("what <00:00:00.972>is <00:00:01.213>better", vtt)
         self.assertNotIn("<0", self.r.to_vtt(word_timing=False))
 
     def test_csv_words_and_phones(self):
         rows = self.r.to_csv().splitlines()
         self.assertEqual(rows[0], "index,word,begin,end,score,spoken")
-        self.assertEqual(rows[1], "0,what,0.463,0.708,90,true")
+        self.assertEqual(rows[1], "0,what,0.463,0.747,89,true")
         self.assertEqual(len(rows), 1 + 7)
         phones = self.r.to_csv(phones=True).splitlines()
-        self.assertEqual(phones[1], "0,what,w,0.463,0.502,69")
+        self.assertEqual(phones[1], "0,what,w,0.463,0.518,69")
         self.assertEqual(len(phones), 1 + 23)
 
     def test_json_round_trip_keeps_only_public_fields(self):
@@ -170,7 +170,7 @@ class Exporters(unittest.TestCase):
         self.assertIsNone(r.words[0].score)
         self.assertEqual(r.to_srt(), self.r.to_srt())
         self.assertEqual(textgrid_tiers(r.to_textgrid()), textgrid_tiers(self.r.to_textgrid()))
-        self.assertEqual(r.to_csv().splitlines()[1], "0,what,0.463,0.708,,true")
+        self.assertEqual(r.to_csv().splitlines()[1], "0,what,0.463,0.747,,true")
         self.assertNotIn("score", r.to_json())
 
     def test_unspoken_words_and_tags_stay_off_the_timeline(self):
@@ -271,7 +271,7 @@ class FakeAPI(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(raw)))
-        self.send_header("X-Olign-Api-Version", "v1.3.1")
+        self.send_header("X-Olign-Api-Version", "v1.4.0")
         for k, v in (headers or {}).items():
             self.send_header(k, v)
         self.end_headers()
@@ -329,8 +329,8 @@ class RoundTrip(unittest.TestCase):
         seen = []
         r = self.client.align(AUDIO, transcript=TRANSCRIPT, on_progress=lambda x: seen.append(x.state))
         self.assertEqual(r.text, "what is better a fruit or hamburger")
-        self.assertEqual(r.job_id, "6b29fbea4872ca45")
-        self.assertEqual(r.api_version, "v1.3.1")
+        self.assertEqual(r.job_id, "6b34c06f1a2b5a43")
+        self.assertEqual(r.api_version, "v1.4.0")
         self.assertEqual(seen, ["queued", "running", "done"])
         up = FakeAPI.uploads[0]
         self.assertTrue(up["ctype"].startswith("multipart/form-data; boundary="))
@@ -357,6 +357,18 @@ class RoundTrip(unittest.TestCase):
         self.assertNotIn(b"word_edges", FakeAPI.uploads[0]["body"])
         with self.assertRaises(ValueError):
             self.client.submit(AUDIO, word_edges="loud")
+
+    def test_language_is_sent_as_a_form_field(self):
+        self.client.align(AUDIO, transcript="こんにちは", language="ja")
+        self.assertIn(b'name="language"\r\n\r\nja\r\n', FakeAPI.uploads[0]["body"])
+        FakeAPI.uploads, FakeAPI.polls = [], {}
+        self.client.align(AUDIO, transcript="hola", language="es")
+        self.assertIn(b'name="language"\r\n\r\nes\r\n', FakeAPI.uploads[0]["body"])
+        FakeAPI.uploads, FakeAPI.polls = [], {}
+        self.client.align(AUDIO, transcript=TRANSCRIPT)
+        self.assertNotIn(b'name="language"', FakeAPI.uploads[0]["body"])
+        with self.assertRaises(ValueError):
+            self.client.submit(AUDIO, language="jp")
 
     def test_timestamps_is_sent_only_when_given(self):
         self.client.align(AUDIO, transcript=TRANSCRIPT, timestamps="phone")
@@ -429,7 +441,7 @@ class RoundTrip(unittest.TestCase):
                                  "--timestamps", "phone"])
             self.assertEqual(code, 0, err.getvalue())
             self.assertIn(b'name="timestamps"\r\n\r\nphone\r\n', FakeAPI.uploads[-1]["body"])
-            self.assertEqual(out.getvalue(), "short1.wav: 4.48 s of audio, 7 words aligned to your transcript, 5 pauses, 3 phrases\n"
+            self.assertEqual(out.getvalue(), "short1.wav: 4.48 s of audio, 7 words aligned to your transcript, 6 pauses, 4 phrases\n"
                                              f"wrote {tg}\nwrote {js}\n")
             self.assertIn("olign: job job1 queued", err.getvalue())
             self.assertIn("olign: running 50%", err.getvalue())

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "olign"
 dynamic = ["version"]
-description = "Word and phone timestamps for English speech, from the Olign forced alignment API"
+description = "Word and phone timestamps for English, Spanish and Japanese speech, from the Olign forced alignment API"
 readme = "PYPI.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"

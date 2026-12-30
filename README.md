@@ -1,8 +1,8 @@
 # olign-client
 
-Olign is a forced alignment API for English speech. You send a recording, with
-its transcript if you have one. Olign tells you where every word starts and
-ends, in seconds, and on request where every phone does.
+Olign is a forced alignment API for English, Spanish and Japanese speech. You
+send a recording, with its transcript if you have one. Olign tells you where
+every word starts and ends, in seconds, and on request where every phone does.
 
 This repo holds `olign`, the Python package and command line for the API, with
 examples and tests. This README is the documentation: the command line, the
@@ -57,7 +57,7 @@ after the audio, so `--srt` writes `short1.srt` here. Progress goes to stderr.
 A short summary goes to stdout.
 
 ```
-short1.wav: 4.48 s of audio, 7 words aligned to your transcript, 5 pauses, 3 phrases
+short1.wav: 4.48 s of audio, 7 words aligned to your transcript, 6 pauses, 4 phrases
 wrote short1.srt
 wrote short1.vtt
 wrote short1.json
@@ -78,7 +78,9 @@ listener hears them, for dubbing and subtitles (see
 [Word edges](#word-edges-phonetic-or-audible)). `--align-untranscribed` also
 aligns the speech your transcript leaves out, such as fillers and repeats.
 `--timestamps phone` also returns each word's phones, at twice the price (see
-[Word or phone timestamps](#word-or-phone-timestamps)).
+[Word or phone timestamps](#word-or-phone-timestamps)). `--language es` aligns
+a Spanish recording and `--language ja` a Japanese one (see
+[Spanish and Japanese](#spanish-and-japanese)).
 
 ```bash
 olign align voiceover.wav --transcript voiceover.txt --word-edges audible --srt
@@ -118,19 +120,19 @@ result.to_textgrid("short1.TextGrid")
 Each line is a word with its start and end in seconds.
 
 ```
-what        0.46  0.71
+what        0.46  0.75
 is          0.97  1.13
-better      1.22  1.99
-a           2.17  2.43
-fruit       2.43  3.08
-or          3.08  3.58
-hamburger   3.58  4.14
+better      1.21  1.76
+a           2.17  2.42
+fruit       2.42  2.86
+or          3.05  3.56
+hamburger   3.56  4.14
 ```
 
 Pass the transcript as a string, or as a `pathlib.Path` to a UTF-8 text file.
 Leave it out and Olign transcribes the audio. `word_edges="audible"`,
-`align_untranscribed=True` and `timestamps="phone"` are the three options of
-the upload.
+`align_untranscribed=True`, `timestamps="phone"` and `language="ja"` are the
+options of the upload.
 
 ```python
 result = client.align("voiceover.wav", transcript=pathlib.Path("voiceover.txt"), word_edges="audible")
@@ -181,6 +183,7 @@ The upload is `multipart/form-data`.
 | `align_untranscribed` | no | `1` to also align speech your transcript leaves out, such as fillers and repeats. Recordings of 15 s or less ignore it. |
 | `word_edges` | no | `phonetic` (the default) or `audible`; see [Word edges](#word-edges-phonetic-or-audible). |
 | `timestamps` | no | `word` (the default) or `phone`; see [Word or phone timestamps](#word-or-phone-timestamps). |
+| `language` | no | `en` (the default), `es` or `ja`; see [Spanish and Japanese](#spanish-and-japanese). |
 
 Ask for the job every 5 to 10 seconds until its `state` is `done` or `failed`.
 
@@ -226,6 +229,16 @@ or a quiet room. Where background noise or music fills the silences, the words
 keep their default timing. Before v1.0.10 this option was the part
 `closure_as_silence=1`, and that still works.
 
+### Spanish and Japanese
+
+Send `language=es` or `language=ja` (`language="es"` in Python, `--language es`
+on the command line). Both need the transcript, as it is written, and a
+recording of at most 5 minutes. `align_untranscribed` is for English only. In a
+Japanese transcript write numbers in kanji: a word with digits or Latin letters
+comes back with a time but no phones. Phones use each language's own symbols, and
+Spanish and Japanese scores run lower than English ones, so don't compare the
+two.
+
 ### Word or phone timestamps
 
 By default (`timestamps=word`) each word comes back with its `begin`, `end` and
@@ -259,34 +272,36 @@ first two. Without it the words come back the same, without their `phones`.
 
 ```json
 {
-  "job_id": "6b29fbea4872ca45",
+  "job_id": "6b34c06f1a2b5a43",
   "state": "done",
   "audio_seconds": 4.48,
   "transcript_source": "client",
   "timestamps": "phone",
   "result": {
     "words": [
-      {"word": "what", "begin": 0.463, "end": 0.708, "score": 90.0, "phones": [
-        {"ph": "w", "begin": 0.463, "end": 0.502, "score": 69},
-        {"ph": "ah", "begin": 0.502, "end": 0.703, "score": 93},
-        {"ph": "t", "begin": 0.703, "end": 0.708, "score": 79}
+      {"word": "what", "begin": 0.463, "end": 0.747, "score": 89.0, "phones": [
+        {"ph": "w", "begin": 0.463, "end": 0.518, "score": 69},
+        {"ph": "ah", "begin": 0.518, "end": 0.703, "score": 96},
+        {"ph": "t", "begin": 0.703, "end": 0.747, "score": 82}
       ]},
       {"word": "is", "begin": 0.972, "end": 1.128, "score": 83.0, "phones": [
         {"ph": "ih", "begin": 0.972, "end": 1.047, "score": 76},
-        {"ph": "z", "begin": 1.047, "end": 1.128, "score": 86}
+        {"ph": "z", "begin": 1.047, "end": 1.128, "score": 72}
       ]}
     ],
     "pauses": [
       {"begin": 0.0, "end": 0.463},
-      {"begin": 0.708, "end": 0.972},
-      {"begin": 1.128, "end": 1.218},
-      {"begin": 1.988, "end": 2.168},
-      {"begin": 4.143, "end": 4.48}
+      {"begin": 0.747, "end": 0.972},
+      {"begin": 1.128, "end": 1.213},
+      {"begin": 1.763, "end": 2.168},
+      {"begin": 2.863, "end": 3.048},
+      {"begin": 4.138, "end": 4.48}
     ],
     "phrases": [
-      {"begin": 0.463, "end": 0.708, "words": [0, 0]},
-      {"begin": 0.972, "end": 1.988, "words": [1, 2]},
-      {"begin": 2.168, "end": 4.143, "words": [3, 6]}
+      {"begin": 0.463, "end": 0.747, "words": [0, 0]},
+      {"begin": 0.972, "end": 1.763, "words": [1, 2]},
+      {"begin": 2.168, "end": 2.863, "words": [3, 4]},
+      {"begin": 3.048, "end": 4.138, "words": [5, 6]}
     ]
   }
 }
@@ -354,9 +369,9 @@ one after the last are included; the last one ends at `audio_seconds`.
 `result.phrases` splits the words at every pause of 0.1 s or more. Each phrase
 has a `begin` and an `end`, where its speech starts and stops, and `words`, the
 positions in `result.words` of its first and last word, both included. The clip
-above is three phrases: "what" (word 0), "is better" (words 1 and 2) and "a
-fruit or hamburger" (words 3 to 6). To cut phrases at a different length, group the
-words at the pauses yourself.
+above is four phrases: "what" (word 0), "is better" (words 1 and 2), "a fruit"
+(words 3 and 4) and "or hamburger" (words 5 and 6). To cut phrases at a
+different length, group the words at the pauses yourself.
 
 Every response carries two version headers. `X-Olign-API-Version` is the version
 of this contract. `X-Olign-Version` is the Olign release that did the work.
@@ -364,12 +379,12 @@ Timings and scores can change between releases, so store `X-Olign-Version` with
 any result you keep. The package keeps both in the JSON it saves.
 
 ```
-X-Olign-API-Version: v1.3.1
-X-Olign-Version: v1.3.1
+X-Olign-API-Version: v1.4.0
+X-Olign-Version: v1.4.0
 ```
 
 [`examples/sample_v1_result.json`](examples/sample_v1_result.json) is the whole
-answer for this clip, saved from Olign v1.3.1 (sent with `timestamps=phone`) with its version headers.
+answer for this clip, saved from Olign v1.4.0 (sent with `timestamps=phone`) with its version headers.
 
 ## Errors
 
@@ -382,15 +397,15 @@ the reason.
 
 | code | when |
 |---|---|
-| `400` | The file is empty or is not audio Olign can decode. |
+| `400` | The file is empty or is not audio Olign can decode, `language` is not `en`, `es` or `ja`, or `align_untranscribed` came with Spanish or Japanese. |
 | `401` | The API key is missing, invalid or revoked. |
 | `402` | Your credits are used up, or the recording is longer than they pay for. Add a card or buy more on the dashboard under **Billing**. |
 | `403` | Cloudflare refused the request. Send your own `User-Agent`. |
 | `404` | The job id is unknown or belongs to another key. A job still running when the service restarted also answers `404`, so submit it again. |
 | `411` | The upload has no `Content-Length`, as a chunked upload does. |
-| `413` | The upload is over 100 MB or the audio is over 3 hours. The body's `audio_seconds` gives the recording's length. |
+| `413` | The upload is over 100 MB or the audio is over 3 hours (5 minutes for Spanish and Japanese). The body's `audio_seconds` gives the recording's length. |
 | `415` | The body is not `multipart/form-data`. |
-| `422` | No part is named `audio`. |
+| `422` | No part is named `audio`, or a Spanish or Japanese job has no transcript. |
 | `429` | You reached the monthly limit you set under **Settings**. `Retry-After` gives the seconds until the 1st of the month, 00:00 UTC. |
 
 A job that was accepted can still end with `"state": "failed"`. Its `error` is
@@ -457,7 +472,7 @@ shows what you sent per day and per API key.
 
 | | |
 |---|---|
-| languages | US and UK English. |
+| languages | US and UK English, Spanish, Japanese. |
 | length | Up to 3 hours per file. |
 | size | 100 MB per upload. Compress long recordings to Opus as above. |
 | repeat runs | The same file can come back slightly different between submissions. Speech recognition runs on a GPU and is not bit-for-bit repeatable. |
