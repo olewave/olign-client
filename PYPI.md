@@ -73,6 +73,14 @@ is          0.84  1.13
 better      1.21  1.89
 ```
 
+## Claude, ChatGPT and other AI agents
+
+Olign is also available in Claude and in OpenAI's ChatGPT and Codex, through the
+[Olign MCP server](https://github.com/olewave/olign-mcp) at
+`https://api.olewave.com/olign/mcp`. It aligns English speech with the same key.
+LiveKit voice agents can use
+[livekit-plugins-olign](https://github.com/olewave/livekit-plugins-olign).
+
 ## Pricing
 
 You pay in prepaid credits, and 1,000 credits cost $1. A minute of audio is 3 credits
