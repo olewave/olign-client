@@ -84,7 +84,8 @@ LiveKit voice agents can use
 ## Pricing
 
 You pay in prepaid credits, and 1,000 credits cost $1. A minute of audio is 3 credits
-during the launch promotion ($0.18 an hour) and 3.5 after it ($0.21 an hour).
+during the launch promotion ($0.18 an hour). After it a minute is 3.5 credits in English
+($0.21 an hour) and 4.5 in Spanish or Japanese ($0.27 an hour).
 Saving a card adds 3,000 free credits, and credits never expire.
 
 ## Learn more
