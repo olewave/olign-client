@@ -255,8 +255,9 @@ every job returned phones, so code that reads them now sends `timestamps=phone`
 ### Billing headers
 
 The dashboard keeps your balance in credits. A minute of audio is 3 credits
-during the launch promotion and 3.5 after it, and 1,000 credits cost $1. With
-`timestamps=phone` a minute is 6 credits during the promotion and 7 after it. Every
+during the launch promotion, and 1,000 credits cost $1. After it a minute is 3.5
+credits in English and 4.5 in Spanish or Japanese. With `timestamps=phone` a minute
+costs twice as many. Every
 metered response carries two headers in that unit. `X-Credits-Charged` is what
 the call cost. `X-Credits-Balance` is what your account has left. The
 4.5-second clip above is billed at the 10-second minimum, so on a fresh account
@@ -455,8 +456,15 @@ except olign.JobFailedError as e:
 
 ## Pricing
 
-You pay for the length of the audio you send. Olign costs $0.21 an hour. During
-the launch promotion it costs $0.18 an hour.
+You pay for the length of the audio you send. During the launch promotion every
+language costs the same.
+
+| An hour of audio | Launch promotion | After it |
+|---|---|---|
+| English | $0.18 | $0.21 |
+| Spanish or Japanese | $0.18 | $0.27 |
+
+With `timestamps=phone` an hour costs twice as much.
 
 A 45-minute lecture costs about 14 cents at the launch price.
 
