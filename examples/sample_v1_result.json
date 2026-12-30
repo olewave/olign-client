@@ -1,6 +1,6 @@
 {
  "audio_seconds": 4.48,
- "job_id": "6b29fbea4872ca45",
+ "job_id": "6b34c06f1a2b5a43",
  "result": {
   "pauses": [
    {
@@ -8,26 +8,30 @@
     "end": 0.463
    },
    {
-    "begin": 0.708,
+    "begin": 0.747,
     "end": 0.972
    },
    {
     "begin": 1.128,
-    "end": 1.218
+    "end": 1.213
    },
    {
-    "begin": 1.988,
+    "begin": 1.763,
     "end": 2.168
    },
    {
-    "begin": 4.143,
+    "begin": 2.863,
+    "end": 3.048
+   },
+   {
+    "begin": 4.138,
     "end": 4.48
    }
   ],
   "phrases": [
    {
     "begin": 0.463,
-    "end": 0.708,
+    "end": 0.747,
     "words": [
      0,
      0
@@ -35,7 +39,7 @@
    },
    {
     "begin": 0.972,
-    "end": 1.988,
+    "end": 1.763,
     "words": [
      1,
      2
@@ -43,9 +47,17 @@
    },
    {
     "begin": 2.168,
-    "end": 4.143,
+    "end": 2.863,
     "words": [
      3,
+     4
+    ]
+   },
+   {
+    "begin": 3.048,
+    "end": 4.138,
+    "words": [
+     5,
      6
     ]
    }
@@ -53,28 +65,28 @@
   "words": [
    {
     "begin": 0.463,
-    "end": 0.708,
+    "end": 0.747,
     "phones": [
      {
       "begin": 0.463,
-      "end": 0.502,
+      "end": 0.518,
       "ph": "w",
       "score": 69
      },
      {
-      "begin": 0.502,
+      "begin": 0.518,
       "end": 0.703,
       "ph": "ah",
-      "score": 93
+      "score": 96
      },
      {
       "begin": 0.703,
-      "end": 0.708,
+      "end": 0.747,
       "ph": "t",
-      "score": 79
+      "score": 82
      }
     ],
-    "score": 90.0,
+    "score": 89.0,
     "word": "what"
    },
    {
@@ -91,155 +103,155 @@
       "begin": 1.047,
       "end": 1.128,
       "ph": "z",
-      "score": 86
+      "score": 72
      }
     ],
     "score": 83.0,
     "word": "is"
    },
    {
-    "begin": 1.218,
-    "end": 1.988,
+    "begin": 1.213,
+    "end": 1.763,
     "phones": [
      {
-      "begin": 1.218,
+      "begin": 1.213,
       "end": 1.318,
       "ph": "b",
-      "score": 67
+      "score": 62
      },
      {
       "begin": 1.318,
-      "end": 1.458,
+      "end": 1.478,
       "ph": "eh",
-      "score": 67
+      "score": 44
      },
      {
-      "begin": 1.458,
+      "begin": 1.478,
       "end": 1.573,
       "ph": "t",
-      "score": 89
+      "score": 88
      },
      {
       "begin": 1.573,
-      "end": 1.988,
+      "end": 1.763,
       "ph": "er",
-      "score": 78
+      "score": 76
      }
     ],
-    "score": 87.0,
+    "score": 84.0,
     "word": "better"
    },
    {
     "begin": 2.168,
-    "end": 2.428,
+    "end": 2.423,
     "phones": [
      {
       "begin": 2.168,
-      "end": 2.428,
+      "end": 2.423,
       "ph": "ah",
-      "score": 77
+      "score": 86
      }
     ],
-    "score": 99.0,
+    "score": 100.0,
     "word": "a"
    },
    {
-    "begin": 2.428,
-    "end": 3.078,
+    "begin": 2.423,
+    "end": 2.863,
     "phones": [
      {
-      "begin": 2.428,
-      "end": 2.583,
+      "begin": 2.423,
+      "end": 2.588,
       "ph": "f",
-      "score": 88
+      "score": 97
      },
      {
-      "begin": 2.583,
-      "end": 2.653,
+      "begin": 2.588,
+      "end": 2.668,
       "ph": "r",
-      "score": 79
+      "score": 85
      },
      {
-      "begin": 2.653,
-      "end": 2.823,
+      "begin": 2.668,
+      "end": 2.828,
       "ph": "uw",
-      "score": 93
+      "score": 96
      },
      {
-      "begin": 2.823,
-      "end": 3.078,
+      "begin": 2.828,
+      "end": 2.863,
       "ph": "t",
-      "score": 82
+      "score": 78
      }
     ],
     "score": 95.0,
     "word": "fruit"
    },
    {
-    "begin": 3.078,
-    "end": 3.578,
+    "begin": 3.048,
+    "end": 3.563,
     "phones": [
      {
-      "begin": 3.078,
-      "end": 3.373,
+      "begin": 3.048,
+      "end": 3.353,
       "ph": "ao",
-      "score": 97
+      "score": 83
      },
      {
-      "begin": 3.373,
-      "end": 3.578,
+      "begin": 3.353,
+      "end": 3.563,
       "ph": "r",
-      "score": 86
+      "score": 80
      }
     ],
     "score": 98.0,
     "word": "or"
    },
    {
-    "begin": 3.578,
-    "end": 4.143,
+    "begin": 3.563,
+    "end": 4.138,
     "phones": [
      {
-      "begin": 3.578,
-      "end": 3.668,
+      "begin": 3.563,
+      "end": 3.663,
       "ph": "hh",
-      "score": 100
+      "score": 93
      },
      {
-      "begin": 3.668,
+      "begin": 3.663,
       "end": 3.728,
       "ph": "ae",
-      "score": 89
+      "score": 85
      },
      {
       "begin": 3.728,
       "end": 3.793,
       "ph": "m",
-      "score": 96
+      "score": 94
      },
      {
       "begin": 3.793,
       "end": 3.838,
       "ph": "b",
-      "score": 100
+      "score": 97
      },
      {
       "begin": 3.838,
-      "end": 3.908,
+      "end": 3.893,
       "ph": "er",
       "score": 100
      },
      {
-      "begin": 3.908,
+      "begin": 3.893,
       "end": 4.008,
       "ph": "g",
-      "score": 96
+      "score": 93
      },
      {
       "begin": 4.008,
-      "end": 4.143,
+      "end": 4.138,
       "ph": "er",
-      "score": 77
+      "score": 56
      }
     ],
     "score": 95.0,
@@ -251,7 +263,7 @@
  "timestamps": "phone",
  "transcript_source": "client",
  "_versions": {
-  "X-Olign-Version": "v1.3.1",
-  "X-Olign-API-Version": "v1.3.1"
+  "X-Olign-Version": "v1.4.0",
+  "X-Olign-API-Version": "v1.4.0"
  }
 }

@@ -1,7 +1,8 @@
 # olign
 
 `olign` is the Python package and command line for Olign, the forced alignment
-API from Olewave. You send English speech, with its transcript if you have one.
+API from Olewave. You send English, Spanish or Japanese speech, with its
+transcript if you have one.
 Olign tells you where every word starts and ends, in seconds, and with
 `timestamps="phone"` where every phone does.
 Without a transcript, Olign transcribes the audio first and then aligns it.

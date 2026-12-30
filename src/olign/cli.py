@@ -34,7 +34,7 @@ AUTO = "\0auto"
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        prog="olign", description="Word and phone timings for English speech, from the Olign API.",
+        prog="olign", description="Word and phone timings for English, Spanish and Japanese speech, from the Olign API.",
         epilog="Set OLIGN_KEY to your API key (https://dashboard.olewave.com > Profile > API keys).")
     ap.add_argument("--version", action="version", version=f"olign {__version__}")
     sub = ap.add_subparsers(dest="command", metavar="COMMAND")
@@ -55,6 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
     al.add_argument("--timestamps", choices=("word", "phone"),
                     help="word (the default) or phone: each word also gets its phones; "
                          "a phone-level job costs twice as much")
+    al.add_argument("--language", choices=("en", "es", "ja"),
+                    help="en (the default), es (Spanish) or ja (Japanese): es and ja need "
+                         "--transcript and a recording of at most 5 minutes")
     _add_outputs(al, with_json=True)
     al.add_argument("--api", metavar="URL", help="API base URL (default $OLIGN_API_URL, else the public API)")
     al.add_argument("--every", type=float, default=5.0, metavar="SECONDS", help="poll interval (default 5)")
@@ -132,7 +135,8 @@ def run_align(args: argparse.Namespace) -> int:
         + ("" if args.transcript else ", no transcript, so olign transcribes it first"))
     t0 = time.monotonic()
     job = client.align(args.audio, transcript=args.transcript, poll=False, word_edges=args.word_edges,
-                       align_untranscribed=args.align_untranscribed, timestamps=args.timestamps)
+                       align_untranscribed=args.align_untranscribed, timestamps=args.timestamps,
+                       language=args.language)
     say(f"job {job.job_id} {job.state}")
     return _wait_and_save(client, job.job_id, job.state, args, targets, args.audio.name, t0)
 
