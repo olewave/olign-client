@@ -4,10 +4,13 @@ Olign is a forced alignment API for English, Spanish and Japanese speech. You
 send a recording, with its transcript if you have one. Olign tells you where
 every word starts and ends, in seconds, and on request where every phone does.
 
+Olign is also available in Claude and in OpenAI's ChatGPT and Codex, through the
+[Olign MCP server](https://github.com/olewave/olign-mcp). See [AI agents](#ai-agents).
+
 This repo holds `olign`, the Python package and command line for the API, with
 examples and tests. This README is the documentation: the command line, the
-Python package, the HTTP API ([curl](#curl)), [the result](#the-result) and
-[errors](#errors).
+Python package, the HTTP API ([curl](#curl)), [the result](#the-result),
+[errors](#errors) and [AI agents](#ai-agents).
 
 ## Quickstart
 
@@ -477,6 +480,114 @@ shows what you sent per day and per API key.
 | size | 100 MB per upload. Compress long recordings to Opus as above. |
 | repeat runs | The same file can come back slightly different between submissions. Speech recognition runs on a GPU and is not bit-for-bit repeatable. |
 | your data | Olewave keeps each job's inputs and result for your account, as the beta testing agreement says. Write to info@olewave.com to have them deleted. |
+
+## AI agents
+
+Two more packages bring Olign to AI agents. The
+[Olign MCP server](https://github.com/olewave/olign-mcp) gives an assistant such as
+Claude or ChatGPT a tool that aligns a recording at a URL or on your own machine. The
+[LiveKit plugin](https://github.com/olewave/livekit-plugins-olign) transcribes and
+times each turn a user speaks to a LiveKit voice agent. Both use your Olign key, and
+both bill your account the way this package does. Both align English. For Spanish or
+Japanese, use this package or the HTTP API.
+
+### MCP
+
+The MCP server runs at `https://api.olewave.com/olign/mcp`. Any client that
+speaks the Model Context Protocol can connect, with your key as its bearer
+token. In Claude Code that takes one command.
+
+```bash
+claude mcp add --transport http olign https://api.olewave.com/olign/mcp \
+  --header "Authorization: Bearer $OLIGN_KEY"
+```
+
+In claude.ai, Claude Desktop and ChatGPT, add a custom connector with that
+address. An Olign page opens, and you paste your key there once.
+
+In OpenAI's Codex, add the server to `~/.codex/config.toml`.
+
+```toml
+[mcp_servers.olign]
+url = "https://api.olewave.com/olign/mcp"
+bearer_token_env_var = "OLIGN_KEY"
+```
+
+The Claude API and the OpenAI Responses API can call the server too. The
+[olign-mcp README](https://github.com/olewave/olign-mcp#use-it) has the lines for both.
+
+Then ask for timings in your own words. This prompt aligns the sample
+recording in this repo.
+
+```text
+Align https://raw.githubusercontent.com/olewave/olign-client/main/examples/short1.wav
+with the transcript "what is better a fruit or hamburger" and list its pauses.
+```
+
+The assistant calls the server's `align` tool. The tool fetches the audio and
+waits for the job. Then it hands the words back to the assistant. Ask about the same
+recording again within a day and the server reuses the first job, so you pay
+for the audio once.
+
+Your recordings can also stay on your own machine. Run the server locally and
+it reads files from your disk, with the key from `OLIGN_KEY`.
+
+```bash
+claude mcp add olign -e OLIGN_KEY="$OLIGN_KEY" -- uvx olign-mcp --stdio
+```
+
+The [olign-mcp README](https://github.com/olewave/olign-mcp#use-it) shows how
+to connect each of the other clients it supports.
+
+### LiveKit
+
+A voice agent hears the user live, so the audio never sits at a URL. The
+LiveKit plugin keeps the user's audio as it streams in. When a turn ends, it
+sends that turn to Olign with its transcript.
+
+```bash
+pip install livekit-plugins-olign
+```
+
+The plugin can be the agent's STT. `olign.STT` transcribes each turn and times every
+word in one job. It does not stream, so the session needs a VAD to find where each
+turn ends.
+
+```python
+from livekit.agents import AgentSession
+from livekit.plugins import olign
+
+session = AgentSession(stt=olign.STT(), vad=..., llm=..., tts=...)
+```
+
+To keep your own streaming STT, give your agent a `ForcedAligner` instead. Its `tap` passes the audio on to your STT
+unchanged and keeps a copy. Its `align_turn` returns an `olign.Result`, the
+same class `client.align` returns.
+
+```python
+from livekit.agents import Agent
+from livekit.plugins import olign
+
+
+class Coach(Agent):
+    def __init__(self):
+        super().__init__(instructions="You are a friendly speaking coach.")
+        self.olign = olign.ForcedAligner()  # reads OLIGN_KEY
+
+    def stt_node(self, audio, model_settings):
+        return Agent.default.stt_node(self, self.olign.tap(audio), model_settings)
+
+    async def on_user_turn_completed(self, turn_ctx, new_message):
+        result = await self.olign.align_turn(new_message)
+        if result is not None:
+            print([(w.word, w.begin, w.end) for w in result.words])
+```
+
+Each turn is billed as one recording, so a short turn costs the 10-second
+minimum. `align_turn` holds the reply until the words arrive, one to two
+seconds for a short turn. The
+[plugin's README](https://github.com/olewave/livekit-plugins-olign) has fuller
+examples, and covers the plugin's options and limits.
 
 ## Score Olign with FA-Bench
 
