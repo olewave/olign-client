@@ -163,6 +163,14 @@ print(job.job_id)  # keep it, and come back later
 result = client.wait(job.job_id)
 ```
 
+To align many clips, list them in a JSONL manifest with one `audio` and `text` per line.
+[`examples/align_jsonl.py`](examples/align_jsonl.py) aligns them four at a time and
+prints one line of word times per clip.
+
+```bash
+python3 examples/align_jsonl.py jobs.jsonl > aligned.jsonl
+```
+
 ## curl
 
 The API takes two calls. You upload the audio and get a job id back. Then you
@@ -777,7 +785,7 @@ has been re-measured so far.
 | test | needs | checks |
 |---|---|---|
 | `python3 -m unittest tests.test_olign_package -v` | nothing | The `olign` package. Its exporters and CLI run on the sample result, with and without scores. A full upload-and-poll round trip runs against a stand-in API on 127.0.0.1. |
-| `python3 -m unittest tests.test_v1_offline -v` | nothing | `examples/v1_process.py` on the sample result. It checks the CSVs and the TextGrid it writes. |
+| `python3 -m unittest tests.test_v1_offline -v` | nothing | `examples/v1_process.py` on the sample result. It checks the CSVs and the TextGrid it writes. `examples/align_jsonl.py` runs on a small manifest with a stand-in client. |
 | `python3 -m unittest tests.test_v1_live -v` | `OLIGN_KEY` | Every clip in `test-data/` goes through the v1 API. Each word and phone must come back in order, inside the audio, with a score from 0 to 100. It takes about a minute and sends 5.5 minutes of audio in four jobs, about 2 cents at the launch price. |
 | the `rest_client.sh` call above | the service token | The v0.9 endpoint. `short1.wav` with `en.word.score` must give `overall=87  words=7  wavetime=4480 (ms)`. |
 
